@@ -1,5 +1,7 @@
 # Relic Foundry: Chapter Zero
 
+![Relic Foundry: Chapter Zero live WebGL2 gameplay with Tripo GLB models](docs/gameplay-preview.png)
+
 Tactical 3D browser roguelite built with **Three.js**, **WebGL2**, **Rapier3D physics**, and a **Tripo OpenAPI v3** TypeScript asset pipeline for **Tripothon S1.5 Game Jam: Chapter Zero**.
 
 - **Play Live (GitHub Pages):** https://bakhtiersizhaev.github.io/relic-foundry-chapter-zero/
