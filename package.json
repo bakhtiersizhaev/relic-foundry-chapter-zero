@@ -1,0 +1,27 @@
+{
+  "name": "relic-foundry-chapter-zero",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tactical 3D WebGL2 roguelite prototype (Three.js + Rapier3D) and Tripo 3D API asset pipeline built for Tripothon S1.5 Game Jam: Chapter Zero.",
+  "scripts": {
+    "dev": "python -m http.server 8080",
+    "pipeline:check-balance": "node scripts/generate_assets.ts --check-balance",
+    "pipeline:dry-run": "node scripts/generate_assets.ts --dry-run",
+    "pipeline:generate": "node scripts/generate_assets.ts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "keywords": [
+    "threejs",
+    "webgl2",
+    "rapier3d",
+    "tripo-3d",
+    "roguelite",
+    "game-jam",
+    "typescript"
+  ],
+  "author": "Bakhtier Sizhaev (Rekted Studio)",
+  "license": "MIT"
+}

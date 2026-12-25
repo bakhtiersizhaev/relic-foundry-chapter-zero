@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relic Foundry: Chapter Zero</title>
+    <meta
+      name="description"
+      content="Tactical 3D browser roguelite built with Three.js, WebGL2, and Rapier3D physics for Tripothon S1.5 Game Jam: Chapter Zero."
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+          "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="Relic Foundry 3D arena"></canvas>
+
+    <div id="floating-labels" class="floating-labels" aria-hidden="true"></div>
+
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-sigil"></div>
+        <h1>Relic Foundry</h1>
+        <p class="loading-sub">Chapter Zero</p>
+        <p id="loading-status" class="loading-status">Initializing Rapier3D physics &amp; Tripo GLB assets...</p>
+      </div>
+    </div>
+
+    <header class="hud-top">
+      <div class="hud-brand">
+        <div class="brand-title">Relic Foundry <span>Chapter Zero</span></div>
+        <div class="hud-metrics">
+          <div class="metric-pill">
+            <span class="metric-label">Wave</span>
+            <strong id="hud-wave">0 / 4</strong>
+          </div>
+          <div class="metric-pill metric-essence">
+            <span class="metric-label">Essence</span>
+            <strong id="hud-essence">150</strong>
+          </div>
+          <div class="metric-pill metric-integrity">
+            <span class="metric-label">Integrity</span>
+            <strong id="hud-integrity">100</strong>
+          </div>
+          <div class="metric-pill metric-ringouts">
+            <span class="metric-label">Ring-Outs</span>
+            <strong id="hud-ringouts">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-assets" class="btn-ghost" type="button">Tripo 3D Assets</button>
+        <button id="btn-recipes" class="btn-ghost" type="button">Recipes</button>
+        <button id="btn-audio" class="btn-ghost" type="button" aria-pressed="false">SFX On</button>
+        <button id="btn-camera" class="btn-ghost" type="button">Reset View</button>
+        <button id="btn-reset" class="btn-ghost btn-danger-outline" type="button">Reset Run</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+      Select 2 shards and click <strong>Forge Guardian</strong> (or click the Sky-Forge Anvil), then deploy onto a bridge tile.
+    </div>
+
+    <section id="forge-bar" class="forge-bar" aria-label="Anvil crafting and wave controls">
+      <div class="shard-picker" id="shard-picker"></div>
+
+      <div class="recipe-preview" id="recipe-preview">
+        <div class="recipe-preview-head">
+          <span id="preview-slots" class="preview-slots"></span>
+          <span id="preview-cost" class="preview-cost">35E</span>
+        </div>
+        <div id="preview-name" class="preview-name">Titan Ram</div>
+        <div id="preview-role" class="preview-role">Heavy knockback shove</div>
+      </div>
+
+      <div class="forge-buttons">
+        <button id="btn-forge" class="btn-primary" type="button">Forge Guardian</button>
+        <button id="btn-wave" class="btn-wave" type="button">Start Wave 1</button>
+      </div>
+    </section>
+
+    <aside id="assets-drawer" class="drawer" hidden aria-label="Tripo 3D Assets inspector">
+      <div class="drawer-head">
+        <div>
+          <h2>Tripo 3D Assets</h2>
+          <p>Live GLB telemetry &amp; task provenance</p>
+        </div>
+        <button id="btn-close-assets" class="btn-close" type="button" aria-label="Close assets panel">&times;</button>
+      </div>
+      <div class="drawer-actions">
+        <button id="btn-focus-anvil" class="btn-small" type="button">Focus Anvil</button>
+        <button id="btn-focus-bridge" class="btn-small" type="button">Focus Bridge</button>
+      </div>
+      <div id="assets-list" class="assets-list"></div>
+      <div class="drawer-footer">
+        <p>Pipeline CLI: <code>node scripts/generate_assets.ts --check-balance</code></p>
+        <p>Manifest budget: <code>25,000 API credits ($250 eq.)</code></p>
+      </div>
+    </aside>
+
+    <aside id="recipes-drawer" class="drawer" hidden aria-label="Shard Recipe Guide">
+      <div class="drawer-head">
+        <div>
+          <h2>Shard Recipe Guide</h2>
+          <p>All 10 fused 2-shard guardian blueprints</p>
+        </div>
+        <button id="btn-close-recipes" class="btn-close" type="button" aria-label="Close recipes panel">&times;</button>
+      </div>
+      <div id="recipes-list" class="recipes-list"></div>
+    </aside>
+
+    <div id="unit-popover" class="unit-popover" hidden>
+      <div id="unit-popover-title" class="unit-popover-title"></div>
+      <div id="unit-popover-stats" class="unit-popover-stats"></div>
+      <button id="btn-refund-unit" class="btn-small btn-danger-outline" type="button">Salvage (+60%)</button>
+    </div>
+
+    <div id="end-modal" class="end-modal" hidden role="dialog" aria-modal="true" aria-labelledby="end-title">
+      <div class="end-card">
+        <p id="end-kicker" class="end-kicker">Chapter Zero Complete</p>
+        <h2 id="end-title">Forge Preserved</h2>
+        <p id="end-summary" class="end-summary"></p>
+        <div id="end-stats" class="end-stats"></div>
+        <div id="trophy-box" class="trophy-box" hidden>
+          <div class="trophy-title">Blueprint Forge Trophy Payload</div>
+          <code id="trophy-command"></code>
+          <pre id="trophy-json"></pre>
+        </div>
+        <div class="end-actions">
+          <button id="btn-play-again" class="btn-primary" type="button">Play Again</button>
+          <button id="btn-close-modal" class="btn-ghost" type="button">Inspect Arena</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

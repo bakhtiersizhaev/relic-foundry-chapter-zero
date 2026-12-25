@@ -1,0 +1,39 @@
+{
+  "project": "Relic Foundry: Chapter Zero",
+  "event": "Tripothon S1.5 Game Jam: Chapter Zero",
+  "creator": "Bakhtier Sizhaev (hustlekage)",
+  "profile_url": "https://studio.tripo3d.ai/profile/mi6vaszg0wg6mzeosbzd",
+  "generated_at_utc": "2026-12-25T09:42:00Z",
+  "models": [
+    {
+      "id": "sky_forge_anvil",
+      "file": "./models/sky_forge_anvil.glb",
+      "tripo_task_id": "7337e726-204c-4dfb-80b9-9ee6dc89c57e",
+      "tripo_model_version": "H2.5 (Legacy, free-tier GLB export)",
+      "tripo_studio_url": "https://studio.tripo3d.ai/workspace/generate/7337e726-204c-4dfb-80b9-9ee6dc89c57e",
+      "alternate_high_detail_task_id": "e85cc3bb-af7c-49fe-84e9-811ff64f9841",
+      "alternate_model_version": "Smart Mesh P2.0 (6,166 quad faces, textured)",
+      "prompt": "Stylized fantasy sky-forge stone and bronze anvil embedded with glowing cyan rune crystals, clean low-poly game prop silhouette, stylized PBR texture, isolated object",
+      "original_faces": 320558,
+      "original_vertices": 168537,
+      "optimized_triangles": 12000,
+      "optimized_vertices": 10272,
+      "file_bytes": 567220,
+      "optimization": "Decimated via Blender headless to real-time WebGL2 LOD with 1024px embedded PBR textures (JPEG q85)."
+    },
+    {
+      "id": "kinetic_iron_guardian",
+      "file": "./models/kinetic_iron_guardian.glb",
+      "tripo_task_id": "a94207a1-6f77-4598-a5eb-fc6f31aa5524",
+      "tripo_model_version": "H2.5 (Legacy, free-tier GLB export)",
+      "tripo_studio_url": "https://studio.tripo3d.ai/workspace/generate/a94207a1-6f77-4598-a5eb-fc6f31aa5524",
+      "prompt": "Stylized enchanted stone and forged-iron automaton shield guardian golem with glowing amber core runes, tactical fantasy game unit, chunky readable silhouette, stylized PBR game asset",
+      "original_faces": 502418,
+      "original_vertices": 269669,
+      "optimized_triangles": 14000,
+      "optimized_vertices": 12591,
+      "file_bytes": 657132,
+      "optimization": "Decimated via Blender headless to real-time WebGL2 LOD with 1024px embedded PBR textures (JPEG q85)."
+    }
+  ]
+}
